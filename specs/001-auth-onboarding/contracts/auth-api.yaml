@@ -1,0 +1,526 @@
+openapi: 3.0.3
+info:
+  title: GameOn Authentication API
+  description: API endpoints for user authentication and onboarding
+  version: 1.0.0
+  contact:
+    name: GameOn API Support
+
+servers:
+  - url: http://localhost:3001/api
+    description: Local development server
+  - url: https://api.gameon.gg/api
+    description: Production server
+
+tags:
+  - name: Authentication
+    description: User registration, login, and token management
+  - name: Welcome Mission
+    description: Onboarding welcome mission progress tracking
+
+paths:
+  /auth/register:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user
+      description: Creates a new user account with email, username, password, and gender. Returns access and refresh tokens.
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - username
+                - password
+                - gender
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                  description: User's email address
+                username:
+                  type: string
+                  minLength: 3
+                  maxLength: 20
+                  pattern: '^[a-zA-Z0-9_-]{3,20}$'
+                  example: gamer123
+                  description: Username (3-20 chars, alphanumeric + underscore/hyphen)
+                password:
+                  type: string
+                  format: password
+                  minLength: 8
+                  example: securePass123
+                  description: Password (minimum 8 characters)
+                gender:
+                  type: string
+                  enum:
+                    - male
+                    - female
+                    - other
+                    - prefer-not-to-say
+                  example: male
+                  description: User's gender selection
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missingFields:
+                  value:
+                    success: false
+                    message: All fields are required
+                invalidPassword:
+                  value:
+                    success: false
+                    message: Password must be at least 8 characters
+                invalidUsername:
+                  value:
+                    success: false
+                    message: Username must be 3-20 characters and can only contain letters, numbers, underscores, and hyphens
+        '409':
+          description: Email or username already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+              examples:
+                emailExists:
+                  value:
+                    success: false
+                    message: Email already registered
+                    field: email
+                usernameExists:
+                  value:
+                    success: false
+                    message: Username already taken
+                    field: username
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Login user
+      description: Authenticates user with email and password. Returns access and refresh tokens.
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                  description: User's email address
+                password:
+                  type: string
+                  format: password
+                  example: securePass123
+                  description: User's password
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Missing required fields
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                message: Invalid email or password
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/refresh:
+    post:
+      tags:
+        - Authentication
+      summary: Refresh access token
+      description: Generates a new access token using a valid refresh token. Used when access token expires.
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refreshToken
+              properties:
+                refreshToken:
+                  type: string
+                  example: abc123def456...
+                  description: Valid refresh token
+      responses:
+        '200':
+          description: Token refreshed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  accessToken:
+                    type: string
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          description: Refresh token not provided
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Invalid or expired refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      tags:
+        - Authentication
+      summary: Logout user
+      description: Revokes the provided refresh token, effectively logging the user out.
+      operationId: logoutUser
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+                  description: Refresh token to revoke
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Logged out successfully
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/verify:
+    get:
+      tags:
+        - Authentication
+      summary: Verify access token
+      description: Verifies if the current access token is valid and returns user information.
+      operationId: verifyToken
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Token is valid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  valid:
+                    type: boolean
+                    example: true
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  valid:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Invalid or expired token
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/welcome-mission:
+    get:
+      tags:
+        - Welcome Mission
+      summary: Get welcome mission progress
+      description: Retrieves the user's welcome mission progress and completion status.
+      operationId: getWelcomeMissionProgress
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Welcome mission progress retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WelcomeMissionProgress'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Welcome mission progress not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags:
+        - Welcome Mission
+      summary: Update welcome mission progress
+      description: Updates welcome mission step completion or dismissal status.
+      operationId: updateWelcomeMissionProgress
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                stepAvatarCompleted:
+                  type: boolean
+                  description: Mark "Upload Avatar" step as completed
+                stepGameCompleted:
+                  type: boolean
+                  description: Mark "Add Game" step as completed
+                stepVerifyCompleted:
+                  type: boolean
+                  description: Mark "Verify" step as completed
+                isDismissed:
+                  type: boolean
+                  description: Dismiss the welcome mission modal
+      responses:
+        '200':
+          description: Welcome mission progress updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WelcomeMissionProgress'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token in Authorization header
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        username:
+          type: string
+          example: gamer123
+        gender:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+            - prefer-not-to-say
+          example: male
+        verificationStatus:
+          type: string
+          enum:
+            - unverified
+            - pending
+            - verified
+          example: unverified
+        xp:
+          type: integer
+          example: 0
+        level:
+          type: integer
+          example: 1
+
+    AuthResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: User registered successfully
+        accessToken:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+          description: JWT access token (15 minute expiry)
+        refreshToken:
+          type: string
+          example: abc123def456...
+          description: Refresh token (30 day expiry)
+        user:
+          $ref: '#/components/schemas/User'
+
+    WelcomeMissionProgress:
+      type: object
+      properties:
+        userId:
+          type: integer
+          example: 1
+        stepAvatarCompleted:
+          type: boolean
+          example: false
+        stepGameCompleted:
+          type: boolean
+          example: false
+        stepVerifyCompleted:
+          type: boolean
+          example: false
+        isDismissed:
+          type: boolean
+          example: false
+        isCompleted:
+          type: boolean
+          example: false
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        progressCount:
+          type: integer
+          example: 0
+          description: Number of completed steps (0-3)
+        progressPercentage:
+          type: integer
+          example: 0
+          description: Percentage of completion (0-100)
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: An error occurred
+
+    ConflictResponse:
+      allOf:
+        - $ref: '#/components/schemas/ErrorResponse'
+        - type: object
+          properties:
+            field:
+              type: string
+              example: email
+              description: Field that caused the conflict
+

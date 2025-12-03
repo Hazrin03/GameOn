@@ -16,11 +16,15 @@ export default async function ProtectedLayout({
   }
 
   // Fetch profile for onboarding status
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('users')
     .select('onboarding_status')
     .eq('id', user.id)
     .single()
+
+  console.log('DEBUG: User ID:', user.id)
+  console.log('DEBUG: Profile Fetch Error:', profileError)
+  console.log('DEBUG: Profile Data:', profile)
 
   const status = profile?.onboarding_status as unknown as OnboardingStatus
 

@@ -23,20 +23,32 @@ export default function HomePage() {
           </button>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link
             href="/profile"
-            className="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition-colors"
+            className="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition-colors group"
           >
-            <h2 className="text-xl font-semibold text-white mb-2">Profile</h2>
-            <p className="text-gray-400">Manage your profile and game stats</p>
+            <div className="flex justify-between items-start mb-2">
+               <h2 className="text-xl font-semibold text-white">Profile</h2>
+               <span className="text-xs bg-primary-600 text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Edit</span>
+            </div>
+            <p className="text-gray-400">Manage your bio, avatar, and game IDs</p>
           </Link>
+          
           <Link
-            href="/matches"
-            className="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition-colors"
+            href="/matchmaking/find"
+            className="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition-colors border-l-4 border-primary-500"
           >
             <h2 className="text-xl font-semibold text-white mb-2">Find Match</h2>
-            <p className="text-gray-400">Browse and join available lobbies</p>
+            <p className="text-gray-400">Browse active lobbies and find a squad.</p>
+          </Link>
+
+          <Link
+            href="/matchmaking/host"
+            className="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition-colors border-l-4 border-green-500"
+          >
+            <h2 className="text-xl font-semibold text-white mb-2">Host Match</h2>
+            <p className="text-gray-400">Create a lobby and schedule games.</p>
           </Link>
         </div>
       </div>

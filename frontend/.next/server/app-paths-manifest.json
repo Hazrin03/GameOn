@@ -1,7 +1,6 @@
 {
-  "/(protected)/home/page": "app/(protected)/home/page.js",
   "/(protected)/matchmaking/find/page": "app/(protected)/matchmaking/find/page.js",
+  "/(protected)/home/page": "app/(protected)/home/page.js",
   "/(protected)/profile/page": "app/(protected)/profile/page.js",
-  "/(protected)/matchmaking/host/page": "app/(protected)/matchmaking/host/page.js",
-  "/(protected)/lobby/[id]/page": "app/(protected)/lobby/[id]/page.js"
+  "/(protected)/matchmaking/host/page": "app/(protected)/matchmaking/host/page.js"
 }

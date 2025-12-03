@@ -704,14 +704,11 @@ video {
 .h-32 {
   height: 8rem;
 }
-.h-\[calc\(100vh-140px\)\] {
-  height: calc(100vh - 140px);
+.h-\[calc\(100vh-100px\)\] {
+  height: calc(100vh - 100px);
 }
 .h-full {
   height: 100%;
-}
-.h-\[calc\(100vh-100px\)\] {
-  height: calc(100vh - 100px);
 }
 .min-h-\[24px\] {
   min-height: 24px;

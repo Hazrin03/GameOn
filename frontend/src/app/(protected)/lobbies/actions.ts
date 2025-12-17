@@ -55,28 +55,56 @@ export async function createLobby(data: CreateLobbyFormData) {
   redirect(`/lobby/${lobby.id}`)
 }
 
-export async function joinLobby(lobbyId: string) {
+export async function sendMessage(lobbyId: string, content: string) {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Unauthorized' }
 
-  // Check if full
-  const { data: lobby } = await supabase
+  const { data, error } = await supabase
+    .from('lobby_messages')
+    .insert({
+      lobby_id: lobbyId,
+      user_id: user.id,
+      content: content.trim()
+    })
+    .select()
+    .single()
+
+  if (error) return { error: error.message }
+  return { success: true, data }
+}
+
+export async function joinLobby(lobbyId: string) {
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    return { error: 'Unauthorized' }
+  }
+
+  // Check if lobby is open and not full
+  const { data: lobby, error: lobbyError } = await supabase
     .from('lobbies')
-    .select('id, max_players, status, lobby_members(count)')
+    .select('status, max_players, lobby_members(count)')
     .eq('id', lobbyId)
     .single()
 
-  if (!lobby) return { error: 'Lobby not found' }
+  if (lobbyError || !lobby) return { error: 'Lobby not found' }
   if (lobby.status !== 'open') return { error: 'Lobby is not open' }
   
-  // Get actual count
-  const { count } = await supabase
-    .from('lobby_members')
-    .select('*', { count: 'exact', head: true })
-    .eq('lobby_id', lobbyId)
+  // @ts-ignore
+  const currentCount = lobby.lobby_members[0]?.count || 0
+  if (currentCount >= lobby.max_players) return { error: 'Lobby is full' }
 
-  if ((count || 0) >= lobby.max_players) return { error: 'Lobby is full' }
+  // Check if already a member
+  const { data: existingMember } = await supabase
+    .from('lobby_members')
+    .select('id')
+    .eq('lobby_id', lobbyId)
+    .eq('user_id', user.id)
+    .single()
+
+  if (existingMember) return { error: 'Already a member' }
 
   const { error } = await supabase
     .from('lobby_members')
@@ -86,12 +114,18 @@ export async function joinLobby(lobbyId: string) {
       role: 'member'
     })
 
-  if (error) {
-    if (error.code === '23505') return { error: 'Already a member' }
-    return { error: error.message }
-  }
+  if (error) return { error: error.message }
 
-  redirect(`/lobby/${lobbyId}`)
+  // System Message
+  await supabase.from('lobby_messages').insert({
+    lobby_id: lobbyId,
+    user_id: null, // System
+    content: `${user.email?.split('@')[0] || 'A user'} joined the lobby.`
+  })
+
+  revalidatePath('/home')
+  revalidatePath(`/lobby/${lobbyId}`)
+  return { success: true }
 }
 
 export async function leaveLobby(lobbyId: string) {
@@ -107,10 +141,16 @@ export async function leaveLobby(lobbyId: string) {
 
   if (error) return { error: error.message }
 
-  // If host leaves, maybe close lobby? (Future improvement)
-  
+  // System Message
+  await supabase.from('lobby_messages').insert({
+    lobby_id: lobbyId,
+    user_id: null, // System
+    content: `${user.email?.split('@')[0] || 'A user'} left the lobby.`
+  })
+
+  revalidatePath('/home')
   revalidatePath(`/lobby/${lobbyId}`)
-  redirect('/lobbies')
+  redirect('/home')
 }
 
 export async function kickMember(lobbyId: string, userId: string) {

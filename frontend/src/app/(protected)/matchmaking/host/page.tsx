@@ -28,6 +28,7 @@ export default function HostLobbyPage() {
         description: formData.description,
         max_players: 5, // Default
         requirements: {
+          // Map dynamic fields to requirements JSONB
           ...formData.criteria
         },
         // scheduled_for: formData.scheduled_for (Future)
@@ -145,11 +146,11 @@ export default function HostLobbyPage() {
             {/* Game Specific Criteria */}
             <div className="p-4 bg-gray-700/30 border border-gray-600 rounded-lg">
               <h3 className="text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider">Requirements</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-4">
                 {selectedGame.fields.map(field => (
                   <div key={field.name}>
                     <label className="block text-xs text-gray-400 mb-1">{field.label}</label>
-                    {field.type === 'select' && (
+                    {field.type === 'select' ? (
                       <select 
                         onChange={(e) => setFormData({
                           ...formData, 
@@ -162,6 +163,34 @@ export default function HostLobbyPage() {
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
                       </select>
+                    ) : field.type === 'multiselect' ? (
+                      <div className="space-y-1">
+                        <p className="text-[10px] text-gray-500">Hold Ctrl/Cmd to select multiple</p>
+                        <select 
+                          multiple
+                          onChange={(e) => {
+                            const selected = Array.from(e.target.selectedOptions, option => option.value)
+                            setFormData({
+                              ...formData, 
+                              criteria: { ...formData.criteria || {}, [field.name]: selected }
+                            })
+                          }}
+                          className="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm text-white h-24"
+                        >
+                          {field.options?.map((opt: string) => (
+                            <option key={opt} value={opt}>{opt}</option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : (
+                      <input 
+                        type={field.type === 'number' ? 'number' : 'text'}
+                        onChange={(e) => setFormData({
+                          ...formData, 
+                          criteria: { ...formData.criteria || {}, [field.name]: e.target.value }
+                        })}
+                        className="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm text-white"
+                      />
                     )}
                   </div>
                 ))}

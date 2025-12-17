@@ -13,3 +13,20 @@ export const createLobbySchema = z.object({
 })
 
 export type CreateLobbyFormData = z.infer<typeof createLobbySchema>
+
+export const ratingSchema = z.object({
+  rated_id: z.string().uuid(),
+  stars: z.number().min(1).max(5),
+  tags: z.array(z.string()).optional()
+})
+
+export const submitRatingsSchema = z.object({
+  lobby_id: z.string().uuid(),
+  ratings: z.array(ratingSchema)
+})
+
+export const reportSchema = z.object({
+  lobby_id: z.string().uuid().optional(),
+  reported_id: z.string().uuid(),
+  reason: z.string().min(3, "Reason is required")
+})

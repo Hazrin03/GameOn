@@ -29,7 +29,8 @@ export async function getLobby(id: string) {
         *,
         user:users (
           username,
-          avatar_url
+          avatar_url,
+          reputation_score
         )
       )
     `)

@@ -28,6 +28,7 @@ export interface LobbyMember {
   user?: {
     username: string
     avatar_url: string | null
+    reputation_score?: number
   }
 }
 
@@ -37,4 +38,14 @@ export interface LobbyWithMembers extends Lobby {
     username: string
     avatar_url: string | null
   }
+}
+
+export interface MatchRating {
+  id: string
+  lobby_id: string
+  rater_id: string
+  rated_id: string
+  stars: number
+  tags: string[] | null
+  created_at: string
 }

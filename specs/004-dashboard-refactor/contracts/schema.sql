@@ -1,0 +1,3 @@
+-- No Schema changes required for F04.
+-- All data structures exist in F01-F03.
+-- This file is a placeholder to confirm no DB migrations are needed.

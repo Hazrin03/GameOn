@@ -102,7 +102,7 @@ export function LoginForm() {
       </form>
       
       <div className="text-center text-sm text-gray-400">
-        Don't have an account?{' '}
+        Don&apos;t have an account?{' '}
         <Link href="/auth/register" className="text-primary-400 hover:text-primary-300">
           Sign up
         </Link>

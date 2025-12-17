@@ -2,6 +2,8 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { OnboardingManager } from '@/components/onboarding/OnboardingManager'
 import { OnboardingStatus } from '@/types/auth'
+import { Sidebar } from '@/components/layout/Sidebar'
+import { MobileNav } from '@/components/layout/MobileNav'
 
 export default async function ProtectedLayout({
   children,
@@ -16,22 +18,22 @@ export default async function ProtectedLayout({
   }
 
   // Fetch profile for onboarding status
-  const { data: profile, error: profileError } = await supabase
+  const { data: profile } = await supabase
     .from('users')
     .select('onboarding_status')
     .eq('id', user.id)
     .single()
 
-  console.log('DEBUG: User ID:', user.id)
-  console.log('DEBUG: Profile Fetch Error:', profileError)
-  console.log('DEBUG: Profile Data:', profile)
-
   const status = profile?.onboarding_status as unknown as OnboardingStatus
 
   return (
-    <>
-      {children}
+    <div className="flex min-h-screen bg-gray-900">
+      <Sidebar />
+      <main className="flex-1 md:pl-64 pb-16 md:pb-0 min-h-screen overflow-y-auto bg-gray-900">
+        {children}
+      </main>
+      <MobileNav />
       {status && <OnboardingManager initialStatus={status} />}
-    </>
+    </div>
   )
 }

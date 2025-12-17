@@ -11,61 +11,73 @@
     "243ec486b7ea6016f60b4b38d3421c3340421e39": {
       "workers": {
         "app/(protected)/matchmaking/find/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
-        "app/(protected)/matchmaking/host/page": "action-browser"
+        "app/(protected)/matchmaking/host/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "rsc"
       }
     },
     "5c584edeb2de7ffead9a449c7b70cbc50b14b880": {
       "workers": {
         "app/(protected)/matchmaking/find/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
-        "app/(protected)/matchmaking/host/page": "action-browser"
+        "app/(protected)/matchmaking/host/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "rsc"
       }
     },
     "79da82b8763a28d0ddfdba60984c391f2a748e60": {
       "workers": {
         "app/(protected)/matchmaking/find/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
-        "app/(protected)/matchmaking/host/page": "action-browser"
+        "app/(protected)/matchmaking/host/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "rsc"
       }
     },
     "8cd59d2d212030db717ee3c69984800f481458a3": {
       "workers": {
         "app/(protected)/matchmaking/find/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
-        "app/(protected)/matchmaking/host/page": "action-browser"
+        "app/(protected)/matchmaking/host/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "rsc"
       }
     },
     "a65c76f36065fc8d8dcc7e4d721433b2ac2df794": {
       "workers": {
         "app/(protected)/matchmaking/find/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
-        "app/(protected)/matchmaking/host/page": "action-browser"
+        "app/(protected)/matchmaking/host/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "rsc"
       }
     },
     "d3e4a01896fc1b05eb02dec0e7690697a7b1ad81": {
       "workers": {
         "app/(protected)/matchmaking/find/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
-        "app/(protected)/matchmaking/host/page": "action-browser"
+        "app/(protected)/matchmaking/host/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "rsc"
       }
     },
     "9dcd8f7aa59a0338e94d5cd98b8f286837a6eee6": {
@@ -74,14 +86,18 @@
         "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
         "app/(protected)/friends/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
         "app/(protected)/leaderboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/home/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/home/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/profile/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cprofile%5C%5Cactions.ts%22%2C%5B%22removeGameIdentity%22%2C%22addGameIdentity%22%2C%22uploadAvatar%22%2C%22updateProfile%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
         "app/(protected)/matchmaking/host/page": "action-browser",
         "app/(protected)/friends/page": "action-browser",
         "app/(protected)/leaderboard/page": "action-browser",
-        "app/(protected)/home/page": "action-browser"
+        "app/(protected)/home/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "action-browser",
+        "app/(protected)/profile/page": "action-browser"
       }
     },
     "b502154b44ae9ddb1477e3613cd3ce308d33c8a8": {
@@ -90,99 +106,123 @@
         "app/(protected)/matchmaking/host/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Cactions.ts%22%2C%5B%22leaveLobby%22%2C%22joinLobby%22%2C%22updateLobbyStatus%22%2C%22createLobby%22%2C%22sendMessage%22%2C%22kickMember%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
         "app/(protected)/friends/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
         "app/(protected)/leaderboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
-        "app/(protected)/home/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+        "app/(protected)/home/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!",
+        "app/(protected)/profile/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cprofile%5C%5Cactions.ts%22%2C%5B%22removeGameIdentity%22%2C%22addGameIdentity%22%2C%22uploadAvatar%22%2C%22updateProfile%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
         "app/(protected)/matchmaking/find/page": "action-browser",
         "app/(protected)/matchmaking/host/page": "action-browser",
         "app/(protected)/friends/page": "action-browser",
         "app/(protected)/leaderboard/page": "action-browser",
-        "app/(protected)/home/page": "action-browser"
+        "app/(protected)/home/page": "action-browser",
+        "app/(protected)/lobby/[id]/page": "action-browser",
+        "app/(protected)/profile/page": "action-browser"
       }
     },
     "13b1e8251f757244e3637a472d5ad073bf094b56": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "4888e0f0bcf2cd5b7b8a3e353d9736ec6b5053de": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "58bc903bf9f412da6adf0960542fdd47891d4767": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "6af18fb493d8822f7a16e245156bd53bd5c905c2": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "710c4ee39f6e4d6565cc146ec3d5973f674974c9": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "7e319c581f79d678e26f7350e687936d7c1c0703": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "999d43c4205f28928673521a632a452588aa0463": {
       "workers": {
-        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/friends/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
-        "app/(protected)/friends/page": "rsc"
+        "app/(protected)/friends/page": "rsc",
+        "app/(protected)/lobby/[id]/page": "action-browser"
       }
     },
     "060fb0e3eb537682b3b4718f0f621a34f50867a7": {
       "workers": {
-        "app/(protected)/leaderboard/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/leaderboard/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/profile/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
-        "app/(protected)/leaderboard/page": "rsc"
+        "app/(protected)/leaderboard/page": "rsc",
+        "app/(protected)/profile/page": "rsc"
       }
     },
     "12346672ad163bcf17285178809ceaaf6bf47bfd": {
       "workers": {
-        "app/(protected)/leaderboard/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/leaderboard/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/profile/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
-        "app/(protected)/leaderboard/page": "rsc"
+        "app/(protected)/leaderboard/page": "rsc",
+        "app/(protected)/profile/page": "rsc"
       }
     },
     "17d1e3b29ee3e01b6cb4ec0c2bb09135c8ee19ac": {
       "workers": {
-        "app/(protected)/leaderboard/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/leaderboard/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!",
+        "app/(protected)/profile/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cleaderboard%5C%5Cactions.ts%22%2C%5B%22getGlobalLeaderboard%22%2C%22checkAndAwardAchievements%22%2C%22getUserAchievements%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
-        "app/(protected)/leaderboard/page": "rsc"
+        "app/(protected)/leaderboard/page": "rsc",
+        "app/(protected)/profile/page": "rsc"
       }
     },
     "0131af46ed4d4bccd55825b66f25950bbc5aff45": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -190,7 +230,7 @@
     },
     "01600da1db1ae3f1f3634910839dc4516e5b31e8": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -198,7 +238,7 @@
     },
     "d70ba9296041adb9131b1515624bfe3342fcc6d1": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -206,7 +246,7 @@
     },
     "5d9b718cdc401aabbcd66775934dd6f2c11b1f14": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -214,7 +254,7 @@
     },
     "9799f7ff30e5a246c5f111d82e0899250ada1873": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -222,7 +262,7 @@
     },
     "a045791f0ad1826e647006fe905b35d20da157a4": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -230,7 +270,7 @@
     },
     "dade854a25b5f7524c0e9cb03ffd0369e8ee6592": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
@@ -238,10 +278,58 @@
     },
     "f8e3a3bd40b08eb59d6601c7d44bf15e7d4a983a": {
       "workers": {
-        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%5D&__client_imported__=!"
+        "app/(protected)/home/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Chome%5C%5Cactions.ts%22%2C%5B%22getUserStats%22%2C%22getMissionStats%22%2C%22getPastMatches%22%2C%22claimMissionReward%22%2C%22getUpcomingMatches%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Cauth%5C%5Cactions.ts%22%2C%5B%22signUp%22%2C%22signOut%22%2C%22signIn%22%5D%5D%5D&__client_imported__=!"
       },
       "layer": {
         "app/(protected)/home/page": "rsc"
+      }
+    },
+    "80949056b19732fc018f159dd47babdbca32f379": {
+      "workers": {
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+      },
+      "layer": {
+        "app/(protected)/lobby/[id]/page": "action-browser"
+      }
+    },
+    "dd2442cf5755837987329be51f0454670059324c": {
+      "workers": {
+        "app/(protected)/lobby/[id]/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cfriends%5C%5Cactions.ts%22%2C%5B%22blockUser%22%2C%22acceptFriendRequest%22%2C%22getFriends%22%2C%22sendFriendRequest%22%2C%22declineFriendRequest%22%2C%22searchUsers%22%2C%22getPendingRequests%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Clobbies%5C%5Crating-actions.ts%22%2C%5B%22submitReport%22%2C%22submitRatings%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+      },
+      "layer": {
+        "app/(protected)/lobby/[id]/page": "action-browser"
+      }
+    },
+    "060eed08b19c39fb8740295cffe9f6b791372dba": {
+      "workers": {
+        "app/(protected)/profile/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cprofile%5C%5Cactions.ts%22%2C%5B%22removeGameIdentity%22%2C%22addGameIdentity%22%2C%22uploadAvatar%22%2C%22updateProfile%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+      },
+      "layer": {
+        "app/(protected)/profile/page": "action-browser"
+      }
+    },
+    "7a759a636a0ef9122db8e160f221c081627658a3": {
+      "workers": {
+        "app/(protected)/profile/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cprofile%5C%5Cactions.ts%22%2C%5B%22removeGameIdentity%22%2C%22addGameIdentity%22%2C%22uploadAvatar%22%2C%22updateProfile%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+      },
+      "layer": {
+        "app/(protected)/profile/page": "action-browser"
+      }
+    },
+    "b94290e9c384e837e546d9f9caef8ee717b83c58": {
+      "workers": {
+        "app/(protected)/profile/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cprofile%5C%5Cactions.ts%22%2C%5B%22removeGameIdentity%22%2C%22addGameIdentity%22%2C%22uploadAvatar%22%2C%22updateProfile%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+      },
+      "layer": {
+        "app/(protected)/profile/page": "action-browser"
+      }
+    },
+    "d5c51aaae367a22fb46d1a2a133cc8fa29e9cb1f": {
+      "workers": {
+        "app/(protected)/profile/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5C(protected)%5C%5Cprofile%5C%5Cactions.ts%22%2C%5B%22removeGameIdentity%22%2C%22addGameIdentity%22%2C%22uploadAvatar%22%2C%22updateProfile%22%5D%5D%2C%5B%22C%3A%5C%5CFYPGameOn%5C%5Cfrontend%5C%5Csrc%5C%5Capp%5C%5Conboarding%5C%5Cactions.ts%22%2C%5B%22dismissMission%22%2C%22updateOnboardingStep%22%5D%5D%5D&__client_imported__=true!"
+      },
+      "layer": {
+        "app/(protected)/profile/page": "action-browser"
       }
     }
   },

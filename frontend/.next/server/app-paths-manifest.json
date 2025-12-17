@@ -1,7 +1,8 @@
 {
+  "/(protected)/lobby/[id]/page": "app/(protected)/lobby/[id]/page.js",
   "/(protected)/friends/page": "app/(protected)/friends/page.js",
   "/(protected)/matchmaking/host/page": "app/(protected)/matchmaking/host/page.js",
-  "/(protected)/leaderboard/page": "app/(protected)/leaderboard/page.js",
-  "/(protected)/matchmaking/find/page": "app/(protected)/matchmaking/find/page.js",
-  "/(protected)/home/page": "app/(protected)/home/page.js"
+  "/(protected)/home/page": "app/(protected)/home/page.js",
+  "/(protected)/profile/page": "app/(protected)/profile/page.js",
+  "/(protected)/leaderboard/page": "app/(protected)/leaderboard/page.js"
 }

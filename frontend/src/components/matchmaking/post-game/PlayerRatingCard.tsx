@@ -47,7 +47,7 @@ export function PlayerRatingCard({
     <div className="bg-gray-800 border border-gray-700 p-4 rounded-xl flex flex-col md:flex-row gap-4 items-center justify-between">
       {/* Player Info */}
       <div className="flex items-center gap-3 w-full md:w-auto">
-        <Avatar src={member.user?.avatar_url} alt={member.user?.username} />
+        <Avatar src={member.user?.avatar_url ?? null} alt={member.user?.username || 'User'} />
         <div>
            <span className="font-bold text-white block">{member.user?.username}</span>
            {!friendReqSent ? (

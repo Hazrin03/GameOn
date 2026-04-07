@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { calculateLevelUpdate } from '@/lib/utils/gamification'
 
 export async function updateOnboardingStep(step: 'upload_avatar' | 'add_game' | 'verify_email', completed: boolean) {
   const supabase = createClient()
@@ -20,11 +21,19 @@ export async function updateOnboardingStep(step: 'upload_avatar' | 'add_game' | 
 
   if (fetchError || !profile) return { error: 'Profile not found' }
 
-  const currentStatus = profile.onboarding_status as any // Type assertion needed
+  const defaultStatus = {
+    completed: false,
+    dismissed: false,
+    steps: { upload_avatar: false, add_game: false, verify_email: false }
+  }
+
+  const currentStatus = (profile.onboarding_status as any) || defaultStatus
+  const currentSteps = currentStatus.steps || defaultStatus.steps
+
   const newStatus = {
     ...currentStatus,
     steps: {
-      ...currentStatus.steps,
+      ...currentSteps,
       [step]: completed,
     },
   }
@@ -39,6 +48,34 @@ export async function updateOnboardingStep(step: 'upload_avatar' | 'add_game' | 
     .eq('id', user.id)
 
   if (updateError) return { error: updateError.message }
+
+  // XP Granting Logic
+  if (completed && !currentSteps[step]) {
+    const { data: profileData } = await supabase
+      .from('users')
+      .select('xp, level')
+      .eq('id', user.id)
+      .single()
+
+    if (profileData) {
+      let xpToAdd = 25
+      // If this was the last step, add bonus
+      if (allCompleted && !currentStatus.completed) {
+        xpToAdd += 25
+      }
+
+      const { newXp, newLevel } = calculateLevelUpdate(
+        profileData.xp || 0,
+        profileData.level || 1,
+        xpToAdd
+      )
+
+      await supabase
+        .from('users')
+        .update({ xp: newXp, level: newLevel })
+        .eq('id', user.id)
+    }
+  }
 
   revalidatePath('/')
   return { success: true }

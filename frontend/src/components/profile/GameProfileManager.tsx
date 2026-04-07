@@ -9,9 +9,10 @@ import { Trash2, Plus, Gamepad2, ChevronDown, ChevronUp } from 'lucide-react'
 
 interface GameProfileManagerProps {
   identities: GameIdentity[]
+  isReadOnly?: boolean
 }
 
-export function GameProfileManager({ identities }: GameProfileManagerProps) {
+export function GameProfileManager({ identities, isReadOnly = false }: GameProfileManagerProps) {
   const [isAdding, setIsAdding] = useState(false)
   const [selectedGameId, setSelectedGameId] = useState<string>('')
   const [serverError, setServerError] = useState<string | null>(null)
@@ -29,6 +30,7 @@ export function GameProfileManager({ identities }: GameProfileManagerProps) {
   const selectedGameConfig = GAMES.find(g => g.id === selectedGameId)
 
   const handleAdd = async (data: any) => {
+    if (isReadOnly) return
     setServerError(null)
     if (!selectedGameId) {
       setServerError('Please select a game')
@@ -60,6 +62,7 @@ export function GameProfileManager({ identities }: GameProfileManagerProps) {
   }
 
   const handleRemove = async (id: string) => {
+    if (isReadOnly) return
     if (!confirm('Are you sure you want to remove this game profile?')) return
     try {
       await removeGameIdentity(id)
@@ -119,12 +122,14 @@ export function GameProfileManager({ identities }: GameProfileManagerProps) {
     <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold text-white">Game Profiles</h3>
-        <button
-          onClick={() => setIsAdding(!isAdding)}
-          className="p-1 text-gray-400 hover:text-white transition-colors"
-        >
-          <Plus size={20} />
-        </button>
+        {!isReadOnly && (
+          <button
+            onClick={() => setIsAdding(!isAdding)}
+            className="p-1 text-gray-400 hover:text-white transition-colors"
+          >
+            <Plus size={20} />
+          </button>
+        )}
       </div>
 
       {/* Existing Profiles List */}
@@ -145,13 +150,15 @@ export function GameProfileManager({ identities }: GameProfileManagerProps) {
                     <p className="text-sm text-gray-400">{id.handle}</p>
                   </div>
                 </div>
-                <button
-                  onClick={() => handleRemove(id.id)}
-                  className="text-gray-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
-                  title="Remove"
-                >
-                  <Trash2 size={18} />
-                </button>
+                {!isReadOnly && (
+                  <button
+                    onClick={() => handleRemove(id.id)}
+                    className="text-gray-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
+                    title="Remove"
+                  >
+                    <Trash2 size={18} />
+                  </button>
+                )}
               </div>
               
               {/* Metadata Display */}

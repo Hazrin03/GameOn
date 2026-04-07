@@ -11,6 +11,8 @@ Auto-generated from all feature plans. Last updated: 2025-12-10
 - TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS (006-social-progression)
 - TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS (007-gamification-leaderboards)
 - TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS (008-room-chat)
+- TypeScript 5.3 + Next.js 14 (App Router), Supabase Client (009-friend-profile-view)
+- PostgreSQL (Supabase) - Read-only access to `users`, `game_identities`, `user_achievements`, `friendships`. (009-friend-profile-view)
 
 - TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client, Tailwind CSS (001-auth-onboarding)
 
@@ -31,10 +33,6 @@ npm run lint; npm run build
 TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+): Follow standard conventions
 
 ## Recent Changes
+- 009-friend-profile-view: Added TypeScript 5.3 + Next.js 14 (App Router), Supabase Client
 - 008-room-chat: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS
 - 007-gamification-leaderboards: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS
-- 006-social-progression: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS
-- 005-post-game: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS
-- 004-dashboard-refactor: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client, Tailwind CSS, Lucide React
-- 003-matchmaking: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client (Realtime), Tailwind CSS
-- 002-user-profile: Added TypeScript 5.3 (Frontend & Backend logic), SQL (Postgres 15+) + Next.js 14, Supabase JS Client, Tailwind CSS, `react-image-crop` (potential for cropping)

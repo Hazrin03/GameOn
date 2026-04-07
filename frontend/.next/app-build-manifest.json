@@ -31,20 +31,15 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(protected)/leaderboard/page.js"
     ],
-    "/(protected)/home/page": [
+    "/(protected)/profile/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(protected)/home/page.js"
+      "static/chunks/app/(protected)/profile/page.js"
     ],
     "/(protected)/lobby/[id]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/(protected)/lobby/[id]/page.js"
-    ],
-    "/(protected)/profile/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(protected)/profile/page.js"
     ]
   }
 }

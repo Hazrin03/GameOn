@@ -3,14 +3,17 @@
 import { useState, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { gameIdentitySchema, type GameIdentityFormData } from '@/lib/validations/profile'
+import { gameIdentityBaseSchema, type GameIdentityFormData } from '@/lib/validations/profile'
 import { GameIdentity } from '@/types/auth'
 import { addGameIdentity, removeGameIdentity } from '@/app/(protected)/profile/actions'
 import { Trash2, Plus, Gamepad2 } from 'lucide-react'
+import { z } from 'zod'
 
 interface GameIdentityListProps {
   identities: GameIdentity[]
 }
+
+type FormValues = z.infer<typeof gameIdentityBaseSchema>
 
 const PLATFORMS = ['Steam', 'Riot Games', 'Discord', 'Xbox', 'PlayStation', 'Battle.net', 'Epic Games']
 
@@ -23,14 +26,14 @@ export function GameIdentityList({ identities }: GameIdentityListProps) {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<GameIdentityFormData>({
-    resolver: zodResolver(gameIdentitySchema),
+  } = useForm<FormValues>({
+    resolver: zodResolver(gameIdentityBaseSchema),
   })
 
-  const handleAdd = async (data: GameIdentityFormData) => {
+  const handleAdd = async (data: FormValues) => {
     setServerError(null)
     try {
-      const result = await addGameIdentity(data)
+      const result = await addGameIdentity({ ...data, metadata: {} })
       if (result.error) {
         setServerError(result.error)
       } else {

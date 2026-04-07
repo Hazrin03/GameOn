@@ -17,7 +17,7 @@ const generateRefreshToken = (): string => {
 
 // Helper function to store refresh token
 const storeRefreshToken = async (
-  userId: number,
+  userId: string,
   refreshToken: string,
   deviceInfo?: string
 ): Promise<void> => {
@@ -83,10 +83,10 @@ router.post('/register', async (req: Request, res: Response) => {
     const saltRounds = 10
     const passwordHash = await bcrypt.hash(password, saltRounds)
 
-    // Insert user
+    // Insert user - Use gen_random_uuid() for the ID
     const result = await pool.query(
-      `INSERT INTO users (email, username, password_hash, gender, verification_status)
-       VALUES ($1, $2, $3, $4, 'unverified')
+      `INSERT INTO users (id, email, username, password_hash, gender, verification_status)
+       VALUES (gen_random_uuid(), $1, $2, $3, $4, 'unverified')
        RETURNING id, email, username, gender, verification_status, xp, level`,
       [email.toLowerCase(), username, passwordHash, gender]
     )
@@ -319,7 +319,7 @@ router.get('/verify', async (req: Request, res: Response) => {
 
     try {
       const decoded = jwt.verify(token, JWT_SECRET) as {
-        userId: number
+        userId: string
         email: string
         username: string
       }
@@ -329,6 +329,7 @@ router.get('/verify', async (req: Request, res: Response) => {
         'SELECT id, email, username, verification_status, xp, level FROM users WHERE id = $1',
         [decoded.userId]
       )
+
 
       if (userResult.rows.length === 0) {
         return res.status(404).json({

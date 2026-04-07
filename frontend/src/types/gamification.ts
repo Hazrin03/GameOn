@@ -16,3 +16,14 @@ export interface LeaderboardEntry {
   level: number;
   xp: number;
 }
+
+export interface ReputationLeaderboardEntry {
+  rank: number;
+  user_id: string;
+  username: string;
+  avatar_url: string | null;
+  final_score: number;
+  avg_rating: number;
+  completion_rate: number;
+  hosted_count: number;
+}

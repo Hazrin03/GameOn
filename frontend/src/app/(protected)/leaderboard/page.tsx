@@ -1,6 +1,6 @@
 import React from 'react';
-import { getGlobalLeaderboard } from './actions';
-import { LeaderboardTable } from '@/components/gamification/LeaderboardTable';
+import { getGlobalLeaderboard, getReputationLeaderboard } from './actions';
+import { LeaderboardManager } from '@/components/gamification/LeaderboardManager';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 
@@ -12,20 +12,24 @@ export default async function LeaderboardPage() {
     redirect('/auth/login');
   }
 
-  const leaderboardData = await getGlobalLeaderboard();
+  const [xpData, repData] = await Promise.all([
+    getGlobalLeaderboard(),
+    getReputationLeaderboard()
+  ]);
 
   return (
     <div className="container py-8 space-y-8">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">Leaderboard</h1>
-        <p className="text-muted-foreground">
+      <div className="flex flex-col gap-2 text-center mb-8">
+        <h1 className="text-4xl font-bold tracking-tight text-white font-gaming">Leaderboard</h1>
+        <p className="text-gray-400">
           See who dominates the GameOn arena.
         </p>
       </div>
 
-      <LeaderboardTable 
-        entries={leaderboardData} 
-        currentUserId={user.id} 
+      <LeaderboardManager 
+        xpLeaderboard={xpData}
+        reputationLeaderboard={repData}
+        currentUserId={user.id}
       />
     </div>
   );

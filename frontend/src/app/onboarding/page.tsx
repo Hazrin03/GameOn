@@ -17,7 +17,7 @@ export default function OnboardingPage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-gray-900 to-gray-800">
       <div className="text-center space-y-8">
-        <h1 className="text-4xl font-bold text-white">
+        <h1 className="text-4xl font-bold text-white uppercase font-gaming tracking-widest">
           Welcome to <span className="text-primary-500">GameOn</span>!
         </h1>
         <p className="text-gray-300 text-lg">

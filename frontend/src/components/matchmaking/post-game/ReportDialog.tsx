@@ -34,7 +34,7 @@ export function ReportDialog({ lobbyId, reportedUser, onClose }: ReportDialogPro
     setError(null)
 
     const result = await submitReport({
-      lobbyId,
+      lobby_id: lobbyId,
       reported_id: reportedUser.id,
       reason
     })

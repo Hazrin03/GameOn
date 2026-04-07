@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { submitRatingsSchema, reportSchema } from '@/lib/validations/matchmaking'
 import { checkAndAwardAchievements } from '@/app/(protected)/leaderboard/actions'
+import { calculateLevelUpdate } from '@/lib/utils/gamification'
 import { z } from 'zod'
 
 export async function submitRatings(data: z.infer<typeof submitRatingsSchema>) {
@@ -67,24 +68,18 @@ export async function submitRatings(data: z.infer<typeof submitRatingsSchema>) {
 
   if (userProfile) {
     const xpGain = 50
-    const currentXp = userProfile.xp || 0
-    const newXp = currentXp + xpGain
-    // Level = floor(sqrt(newXp / 100)) + 1
-    const newLevel = Math.floor(Math.sqrt(newXp / 100)) + 1
+    const { newXp, newLevel } = calculateLevelUpdate(
+      userProfile.xp || 0,
+      userProfile.level || 1,
+      xpGain
+    )
     
     await supabase.from('users').update({
       xp: newXp,
       level: newLevel
     }).eq('id', user.id)
 
-    // Check achievements for the Rater (e.g. Games Played)
-    // Note: We don't increment games_played for the Rater here in the code above (only for Rated users).
-    // The Rater should also have their games_played incremented somewhere.
-    // Assuming the Rater was also a player, they should be updated.
-    // For now, let's just run the check. The games_played might be updated elsewhere or we should add it here.
-    // Actually, looking at the logic, only 'rated' users get games_played++? That seems like a bug in the previous feature.
-    // Ideally everyone in the lobby gets games_played++ when the match closes.
-    // But assuming that logic exists or is acceptable for now:
+    // Check achievements for the Rater
     await checkAndAwardAchievements(user.id);
   }
 

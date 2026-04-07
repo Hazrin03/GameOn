@@ -1,5 +1,7 @@
 'use client'
 
+import { getRequiredXpForLevel } from '@/lib/utils/gamification'
+
 interface XPProgressBarProps {
   xp: number
   level: number
@@ -7,7 +9,7 @@ interface XPProgressBarProps {
 
 export function XPProgressBar({ xp, level }: XPProgressBarProps) {
   // Use the progressive formula: Next Level Requirement = RoundDown(25 * (Level ^ 1.8), 5)
-  const xpToNextLevel = Math.floor((25 * Math.pow(level, 1.8)) / 5) * 5
+  const xpToNextLevel = getRequiredXpForLevel(level)
   const progress = Math.min((xp / xpToNextLevel) * 100, 100)
 
   return (

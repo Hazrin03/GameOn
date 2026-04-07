@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { calculateLevelUpdate } from '@/lib/utils/gamification'
 
 export async function getUpcomingMatches() {
   const supabase = createClient()
@@ -142,24 +143,11 @@ export async function claimMissionReward(xpAmount: number) {
   
   if (!profile) return { success: false }
 
-  let newXp = (profile.xp || 0) + xpAmount
-  let newLevel = profile.level || 1
-
-  // Improved level up logic (Progressive Curve - Very Fast Start)
-  // Formula: XP needed for next level = RoundDown(25 * (Level ^ 1.8), 5)
-  // Lvl 1->2: 25 XP
-  // Lvl 2->3: 85 XP
-  // Lvl 5->6: 450 XP
-  
-  const getRequiredXp = (lvl: number) => Math.floor((25 * Math.pow(lvl, 1.8)) / 5) * 5
-
-  let xpRequired = getRequiredXp(newLevel)
-
-  while (newXp >= xpRequired) {
-    newXp -= xpRequired
-    newLevel++
-    xpRequired = getRequiredXp(newLevel)
-  }
+  const { newXp, newLevel } = calculateLevelUpdate(
+    profile.xp || 0,
+    profile.level || 1,
+    xpAmount
+  )
 
   const { error } = await supabase
     .from('users')
@@ -173,4 +161,35 @@ export async function claimMissionReward(xpAmount: number) {
 
   console.log(`✅ XP Claimed! User: ${user.id}, New Level: ${newLevel}, New XP: ${newXp}`)
   return { success: true, newLevel, newXp }
+}
+
+export async function syncUserLevel() {
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return
+
+  const { data: profile } = await supabase
+    .from('users')
+    .select('xp, level')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile) return
+
+  const { newXp, newLevel } = calculateLevelUpdate(
+    profile.xp || 0,
+    profile.level || 1,
+    0 // Just sync current state
+  )
+
+  if (newLevel !== profile.level || newXp !== profile.xp) {
+    await supabase
+      .from('users')
+      .update({ xp: newXp, level: newLevel })
+      .eq('id', user.id)
+    
+    return { synced: true, newLevel, newXp }
+  }
+
+  return { synced: false }
 }

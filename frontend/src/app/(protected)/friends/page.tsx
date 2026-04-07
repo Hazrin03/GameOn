@@ -1,6 +1,7 @@
 import { getFriends, getPendingRequests } from './actions'
 import { FriendList } from '@/components/social/FriendList'
 import { FriendSearch } from '@/components/social/FriendSearch'
+import { FriendRecommendations } from '@/components/social/FriendRecommendations'
 import { Users } from 'lucide-react'
 
 export default async function FriendsPage() {
@@ -23,7 +24,7 @@ export default async function FriendsPage() {
         <FriendList friends={friends} requests={requests} />
       </div>
 
-      <div className="lg:col-span-1">
+      <div className="lg:col-span-1 space-y-8">
         <FriendSearch />
       </div>
     </div>

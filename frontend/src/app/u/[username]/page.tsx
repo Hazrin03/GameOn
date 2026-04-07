@@ -54,8 +54,8 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
           <div className="relative flex items-end -mt-12 mb-6">
             <div className="p-1 bg-gray-800 rounded-full">
                <Avatar 
-                 src={profile.avatar_url} 
-                 alt={profile.username} 
+                 src={profile.avatar_url ?? null} 
+                 alt={profile.username || 'User'} 
                  size={128} 
                  className="border-4 border-gray-800"
                />
@@ -154,7 +154,7 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                                  return (
                                    <div key={key}>
                                      <span className="text-gray-500">{label}: </span>
-                                     <span className="text-gray-300">{displayValue}</span>
+                                     <span className="text-gray-300">{displayValue as any}</span>
                                    </div>
                                  )
                                })}

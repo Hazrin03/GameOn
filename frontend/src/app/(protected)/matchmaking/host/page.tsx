@@ -5,7 +5,7 @@ import { GAMES } from '@/lib/constants/games'
 import { createLobby } from '@/app/(protected)/lobbies/actions'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronRight, ChevronLeft, Monitor, Smartphone } from 'lucide-react'
+import { ChevronRight, ChevronLeft, Monitor, Smartphone, Shield } from 'lucide-react'
 
 export default function HostLobbyPage() {
   const [step, setStep] = useState(1)
@@ -26,7 +26,7 @@ export default function HostLobbyPage() {
         game_id: selectedGameId,
         title: formData.title,
         description: formData.description,
-        max_players: 5, // Default
+        max_players: selectedGame?.max_players || 5,
         requirements: {
           // Map dynamic fields to requirements JSONB
           ...formData.criteria
@@ -144,28 +144,33 @@ export default function HostLobbyPage() {
             </div>
 
             {/* Game Specific Criteria */}
-            <div className="p-4 bg-gray-700/30 border border-gray-600 rounded-lg">
-              <h3 className="text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider">Requirements</h3>
-              <div className="space-y-4">
+            <div className="p-6 bg-gray-700/30 border border-gray-600 rounded-xl space-y-6">
+              <div className="flex items-center gap-2 pb-2 border-b border-gray-700">
+                <Shield size={18} className="text-primary-400" />
+                <h3 className="text-sm font-bold text-gray-200 uppercase tracking-wider">Join Requirements</h3>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {selectedGame.fields.map(field => (
-                  <div key={field.name}>
-                    <label className="block text-xs text-gray-400 mb-1">{field.label}</label>
+                  <div key={field.name} className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-gray-400">
+                      {field.label} {field.name === 'rank' && '(Minimum)'}
+                    </label>
                     {field.type === 'select' ? (
                       <select 
                         onChange={(e) => setFormData({
                           ...formData, 
                           criteria: { ...formData.criteria || {}, [field.name]: e.target.value }
                         })}
-                        className="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm text-white"
+                        className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:border-primary-500 transition-colors"
                       >
-                        <option value="">Any</option>
+                        <option value="Any">Open for All (Any {field.label})</option>
                         {field.options?.map((opt: string) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
                       </select>
                     ) : field.type === 'multiselect' ? (
-                      <div className="space-y-1">
-                        <p className="text-[10px] text-gray-500">Hold Ctrl/Cmd to select multiple</p>
+                      <div className="space-y-2">
                         <select 
                           multiple
                           onChange={(e) => {
@@ -175,12 +180,13 @@ export default function HostLobbyPage() {
                               criteria: { ...formData.criteria || {}, [field.name]: selected }
                             })
                           }}
-                          className="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm text-white h-24"
+                          className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white h-28 focus:border-primary-500 transition-colors"
                         >
                           {field.options?.map((opt: string) => (
                             <option key={opt} value={opt}>{opt}</option>
                           ))}
                         </select>
+                        <p className="text-[10px] text-gray-500">Hold Ctrl/Cmd to select multiple roles needed.</p>
                       </div>
                     ) : (
                       <input 
@@ -189,7 +195,8 @@ export default function HostLobbyPage() {
                           ...formData, 
                           criteria: { ...formData.criteria || {}, [field.name]: e.target.value }
                         })}
-                        className="w-full bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm text-white"
+                        className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:border-primary-500 transition-colors"
+                        placeholder={`Enter ${field.label.toLowerCase()}...`}
                       />
                     )}
                   </div>
@@ -197,7 +204,7 @@ export default function HostLobbyPage() {
               </div>
             </div>
 
-            <div className="flex justify-between pt-4">
+            <div className="flex justify-between pt-6 border-t border-gray-700">
               <button onClick={() => setStep(2)} className="text-gray-400 hover:text-white flex items-center gap-2">
                 <ChevronLeft size={16} /> Back
               </button>

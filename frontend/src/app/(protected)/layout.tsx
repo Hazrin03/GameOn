@@ -24,7 +24,13 @@ export default async function ProtectedLayout({
     .eq('id', user.id)
     .single()
 
-  const status = profile?.onboarding_status as unknown as OnboardingStatus
+  const status = (profile?.onboarding_status as unknown as OnboardingStatus) || {
+    completed: false,
+    dismissed: false,
+    steps: { upload_avatar: false, add_game: false, verify_email: false }
+  }
+
+  const isEmailVerified = !!user.email_confirmed_at
 
   return (
     <div className="flex min-h-screen bg-gray-900">
@@ -33,7 +39,12 @@ export default async function ProtectedLayout({
         {children}
       </main>
       <MobileNav />
-      {status && <OnboardingManager initialStatus={status} />}
+      {status && (
+        <OnboardingManager 
+          initialStatus={status} 
+          isEmailVerified={isEmailVerified} 
+        />
+      )}
     </div>
   )
 }

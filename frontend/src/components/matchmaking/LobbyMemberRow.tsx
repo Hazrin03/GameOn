@@ -2,9 +2,10 @@
 
 import { Avatar } from '@/components/ui/Avatar'
 import { Crown, UserPlus, Check, Clock, Shield } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { sendFriendRequest } from '@/app/(protected)/friends/actions'
 import { kickMember } from '@/app/(protected)/lobbies/actions'
+import Link from 'next/link'
 
 interface LobbyMemberRowProps {
   member: {
@@ -36,6 +37,11 @@ export function LobbyMemberRow({
 }: LobbyMemberRowProps) {
   const [friendStatus, setFriendStatus] = useState(initialFriendStatus)
   const [loading, setLoading] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const handleAddFriend = async () => {
     setLoading(true)
@@ -51,10 +57,10 @@ export function LobbyMemberRow({
 
   return (
     <div className="p-4 flex items-center justify-between hover:bg-gray-750 transition-colors">
-      <div className="flex items-center gap-3">
-        <Avatar src={member.user?.avatar_url} alt={member.user?.username} />
+      <Link href={`/profile/${member.user_id}`} className="flex items-center gap-3 group">
+        <Avatar src={member.user?.avatar_url ?? null} alt={member.user?.username || 'User'} className="group-hover:opacity-80 transition-opacity" />
         <div>
-          <p className="text-white font-medium flex items-center gap-2">
+          <p className="text-white font-medium flex items-center gap-2 group-hover:text-primary-400 transition-colors">
             {member.user?.username}
             {member.role === 'host' && <Crown size={14} className="text-yellow-500" />}
             {member.user?.reputation_score !== undefined && (
@@ -67,9 +73,11 @@ export function LobbyMemberRow({
               {isOnline ? 'Online' : 'Offline'}
             </span>
           </p>
-          <p className="text-xs text-gray-500">Joined {new Date(member.joined_at).toLocaleTimeString()}</p>
+          <p className="text-xs text-gray-500">
+            Joined {mounted ? new Date(member.joined_at).toLocaleTimeString() : '...'}
+          </p>
         </div>
-      </div>
+      </Link>
       
       <div className="flex items-center gap-2">
         {/* Friend Actions (Only if not self) */}

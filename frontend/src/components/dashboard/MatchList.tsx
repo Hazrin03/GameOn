@@ -80,11 +80,11 @@ export function MatchList({ matches, title, emptyMessage, type }: MatchListProps
                 <div className="mt-2 flex items-center gap-4 text-xs text-gray-400">
                   <div className="flex items-center gap-1">
                     <Calendar size={12} />
-                    <span>{new Date(match.created_at).toLocaleDateString()}</span>
+                    <span suppressHydrationWarning>{new Date(match.created_at).toLocaleDateString()}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Clock size={12} />
-                    <span>{new Date(match.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    <span suppressHydrationWarning>{new Date(match.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
                   </div>
                 </div>
               </Link>

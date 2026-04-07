@@ -14,8 +14,8 @@ export function LobbyList({ lobbies }: LobbyListProps) {
   // but we keep basic client-side filtering here for robustness if needed.
   return (
     <div className="space-y-6">
-      {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* List - 1 per row */}
+      <div className="grid grid-cols-1 gap-4">
         {lobbies.map(lobby => (
           <LobbyCard key={lobby.id} lobby={lobby} />
         ))}

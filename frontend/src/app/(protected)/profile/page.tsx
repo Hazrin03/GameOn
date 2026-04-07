@@ -1,39 +1,29 @@
-import { createClient } from '@/lib/supabase/server'
+import { getProfileData } from '@/app/(protected)/profile/actions'
 import { GameProfileManager } from '@/components/profile/GameProfileManager'
 import { BadgeGrid } from '@/components/gamification/BadgeGrid'
-import { getUserAchievements } from '@/app/(protected)/leaderboard/actions'
 import { EditableProfileHeader } from '@/components/profile/EditableProfileHeader'
 import { GameIdentity } from '@/types/auth'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import { getRequiredXpForLevel } from '@/lib/utils/gamification'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
 
 export default async function ProfilePage() {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  if (!user) return null
+  if (!user) redirect('/auth/login')
 
-  // Fetch profile
-  const { data: profile } = await supabase
-    .from('users')
-    .select('*')
-    .eq('id', user.id)
-    .single()
+  const data = await getProfileData(user.id)
+  if (!data) return null
 
-  // Fetch game identities
-  const { data: identities } = await supabase
-    .from('game_identities')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: true })
-
-  // Fetch achievements
-  const achievements = await getUserAchievements(user.id)
+  const { profile, identities, achievements, reportCount, mvpCount } = data
 
   // Fallback values for Level/XP if not set
   const level = profile.level || 1
   const xp = profile.xp || 0
-  const xpToNextLevel = Math.floor((25 * Math.pow(level, 1.8)) / 5) * 5
+  const xpToNextLevel = getRequiredXpForLevel(level)
   const xpPercentage = Math.min((xp / xpToNextLevel) * 100, 100)
 
   return (
@@ -56,6 +46,8 @@ export default async function ProfilePage() {
           xp={xp}
           xpToNextLevel={xpToNextLevel}
           xpPercentage={xpPercentage}
+          reportCount={reportCount}
+          mvpCount={mvpCount}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

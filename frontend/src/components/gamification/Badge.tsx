@@ -47,7 +47,7 @@ export function Badge({ achievement, locked = false, size = 'md' }: BadgeProps) 
               {locked ? '???' : achievement?.description}
             </p>
             {!locked && achievement?.unlocked_at && (
-                <p className="text-[10px] text-muted-foreground mt-1">
+                <p className="text-[10px] text-muted-foreground mt-1" suppressHydrationWarning>
                     Unlocked: {new Date(achievement.unlocked_at).toLocaleDateString()}
                 </p>
             )}

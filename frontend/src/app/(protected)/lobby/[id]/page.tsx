@@ -105,7 +105,10 @@ export default async function LobbyPage({ params }: { params: { id: string } }) 
                 {isHost && (lobby.status === 'open' || lobby.status === 'in_game') ? (
                   <LobbyControls lobbyId={lobby.id} status={lobby.status} />
                 ) : !isHost && lobby.status === 'open' ? (
-                  <form action={leaveLobby.bind(null, lobby.id)}>
+                  <form action={async () => {
+                    'use server'
+                    await leaveLobby(lobby.id)
+                  }}>
                     <button className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 flex items-center gap-2">
                       <LogOut size={16} /> Leave
                     </button>

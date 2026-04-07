@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createLobbySchema, type CreateLobbyFormData } from '@/lib/validations/matchmaking'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import { GAMES } from '@/lib/constants/games'
 
 export async function createLobby(data: CreateLobbyFormData) {
   const result = createLobbySchema.safeParse(data)
@@ -85,12 +86,49 @@ export async function joinLobby(lobbyId: string) {
   // Check if lobby is open and not full
   const { data: lobby, error: lobbyError } = await supabase
     .from('lobbies')
-    .select('status, max_players, lobby_members(count)')
+    .select('status, max_players, lobby_members(count), game_id, requirements')
     .eq('id', lobbyId)
     .single()
 
   if (lobbyError || !lobby) return { error: 'Lobby not found' }
   if (lobby.status !== 'open') return { error: 'Lobby is not open' }
+
+  // --- Rank Verification ---
+  const requirements = lobby.requirements as any
+  const requiredRank = requirements?.rank || requirements?.rank_min
+
+  if (requiredRank && requiredRank !== 'Any') {
+    // Fetch user's rank for this game
+    const { data: identity } = await supabase
+      .from('game_identities')
+      .select('metadata')
+      .eq('user_id', user.id)
+      .eq('platform', lobby.game_id)
+      .single()
+
+    if (!identity) {
+      return { error: 'Requirement not met: Add your game identity first!' }
+    }
+
+    const userRank = identity.metadata?.rank
+    if (!userRank) {
+      return { error: 'Requirement not met: Rank not found in your profile.' }
+    }
+
+    // Compare Ranks
+    const game = GAMES.find(g => g.id === lobby.game_id)
+    const rankField = game?.fields.find(f => f.name === 'rank')
+    
+    if (rankField && rankField.options) {
+      const options = rankField.options as readonly string[]
+      const userRankIndex = options.indexOf(userRank)
+      const requiredRankIndex = options.indexOf(requiredRank)
+
+      if (userRankIndex < requiredRankIndex) {
+        return { error: `Requirement not met: Minimum rank ${requiredRank} required.` }
+      }
+    }
+  }
   
   // @ts-ignore
   const currentCount = lobby.lobby_members[0]?.count || 0

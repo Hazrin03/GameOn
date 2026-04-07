@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { profileSchema, type ProfileFormData, gameIdentityBaseSchema, type GameIdentityFormData, MAX_FILE_SIZE, ACCEPTED_IMAGE_TYPES } from '@/lib/validations/profile'
 import { revalidatePath } from 'next/cache'
+import { updateOnboardingStep } from '@/app/onboarding/actions'
 
 export async function updateProfile(data: ProfileFormData) {
   const result = profileSchema.safeParse(data)
@@ -70,6 +71,9 @@ export async function uploadAvatar(formData: FormData) {
 
   if (updateError) return { error: updateError.message }
 
+  // Update onboarding mission
+  await updateOnboardingStep('upload_avatar', true)
+
   revalidatePath('/profile')
   return { success: true }
 }
@@ -101,6 +105,9 @@ export async function addGameIdentity(data: GameIdentityFormData) {
     return { error: error.message }
   }
 
+  // Update onboarding mission
+  await updateOnboardingStep('add_game', true)
+
   revalidatePath('/profile')
   return { success: true }
 }
@@ -120,4 +127,79 @@ export async function removeGameIdentity(identityId: string) {
 
   revalidatePath('/profile')
   return { success: true }
+}
+
+export async function getProfileData(userId: string) {
+  const supabase = createClient()
+  
+  // 1. Fetch User Profile
+  const { data: profile, error: profileError } = await supabase
+    .from('users')
+    .select('*')
+    .eq('id', userId)
+    .single()
+
+  if (profileError || !profile) return null
+
+  // 2. Fetch Game Identities
+  const { data: identities } = await supabase
+    .from('game_identities')
+    .select('*')
+    .eq('user_id', userId)
+
+  // 3. Fetch Achievements (Hydrated)
+  const { data: userAchievements } = await supabase
+    .from('user_achievements')
+    .select(`
+      unlocked_at,
+      achievement:achievements(*)
+    `)
+    .eq('user_id', userId)
+
+  const hydratedAchievements = userAchievements?.map((ua: any) => ({
+    ...ua.achievement,
+    unlocked_at: ua.unlocked_at
+  })) || []
+
+  // 4. Fetch Report Count
+  const { count: reportCount } = await supabase
+    .from('user_reports')
+    .select('*', { count: 'exact', head: true })
+    .eq('reported_id', userId)
+
+  // 5. Fetch MVP Count
+  const { count: mvpCount } = await supabase
+    .from('match_ratings')
+    .select('*', { count: 'exact', head: true })
+    .eq('rated_id', userId)
+    .contains('tags', ['mvp'])
+
+  return {
+    profile,
+    identities: identities || [],
+    achievements: hydratedAchievements,
+    reportCount: reportCount || 0,
+    mvpCount: mvpCount || 0
+  }
+}
+
+export async function getRelationshipStatus(currentUserId: string, targetUserId: string) {
+  if (currentUserId === targetUserId) return 'self'
+
+  const supabase = createClient()
+  const { data: friendship } = await supabase
+    .from('friendships')
+    .select('*')
+    .or(`and(user_id_1.eq.${currentUserId},user_id_2.eq.${targetUserId}),and(user_id_1.eq.${targetUserId},user_id_2.eq.${currentUserId})`)
+    .single()
+
+  if (!friendship) return 'stranger'
+  if (friendship.status === 'accepted') return 'friend'
+  if (friendship.status === 'blocked') return 'blocked'
+  
+  if (friendship.status === 'pending') {
+    return friendship.user_id_1 === currentUserId ? 'pending_sent' : 'pending_received'
+  }
+
+  return 'stranger'
 }

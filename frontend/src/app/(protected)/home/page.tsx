@@ -2,7 +2,7 @@ import { getUpcomingMatches, getPastMatches, getUserStats, getMissionStats } fro
 import { MatchList } from '@/components/dashboard/MatchList'
 import { StatCard } from '@/components/dashboard/StatCard'
 import { DailyMissions } from '@/components/dashboard/DailyMissions'
-import { Gamepad2, Clock } from 'lucide-react'
+import { Gamepad2 } from 'lucide-react'
 import { signOut } from '@/app/auth/actions'
 
 export default async function HomePage() {
@@ -27,9 +27,8 @@ export default async function HomePage() {
       </div>
 
       {/* Stats Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <StatCard label="Total Games" value={stats.totalGames} icon={Gamepad2} />
-        <StatCard label="Hours Played" value={stats.hoursPlayed} icon={Clock} />
       </div>
 
       {/* Main Content Grid */}

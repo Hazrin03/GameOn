@@ -1,8 +1,15 @@
 {
   "mcpServers": {
     "supabase": {
-      "url": "https://mcp.supabase.com/mcp",
-      "type": "http"
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase"
+      ],
+      "env": {
+        "SUPABASE_URL": "https://ubvaqzzeaukorakzexuo.supabase.co",
+        "SUPABASE_API_KEY": "sb_secret_ftxC_wijO2uljEZpilhZvQ_MuiAZ8BV"
+      }
     }
   }
 }

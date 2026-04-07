@@ -9,14 +9,16 @@ import { Upload, Loader2 } from 'lucide-react'
 interface AvatarUploadProps {
   currentUrl: string | null
   username: string
+  disabled?: boolean
 }
 
-export function AvatarUpload({ currentUrl, username }: AvatarUploadProps) {
+export function AvatarUpload({ currentUrl, username, disabled = false }: AvatarUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (disabled) return
     const file = e.target.files?.[0]
     if (!file) return
 
@@ -51,16 +53,21 @@ export function AvatarUpload({ currentUrl, username }: AvatarUploadProps) {
 
   return (
     <div className="flex flex-col items-center space-y-4 p-6 bg-gray-800 rounded-lg border border-gray-700">
-      <div className="relative group cursor-pointer" onClick={() => fileInputRef.current?.click()}>
+      <div 
+        className={`relative group ${disabled ? 'cursor-default' : 'cursor-pointer'}`} 
+        onClick={() => !disabled && fileInputRef.current?.click()}
+      >
         <Avatar 
           src={currentUrl} 
           alt={username} 
           size={120} 
-          className={`border-4 border-gray-700 transition-opacity ${isUploading ? 'opacity-50' : 'group-hover:opacity-80'}`} 
+          className={`border-4 border-gray-700 transition-opacity ${isUploading ? 'opacity-50' : (!disabled ? 'group-hover:opacity-80' : '')}`} 
         />
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-           <Upload className="text-white drop-shadow-lg" size={32} />
-        </div>
+        {!disabled && (
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+             <Upload className="text-white drop-shadow-lg" size={32} />
+          </div>
+        )}
         {isUploading && (
            <div className="absolute inset-0 flex items-center justify-center">
              <Loader2 className="text-primary-500 animate-spin" size={40} />
@@ -68,16 +75,18 @@ export function AvatarUpload({ currentUrl, username }: AvatarUploadProps) {
         )}
       </div>
 
-      <div className="text-center">
-        <button 
-          onClick={() => fileInputRef.current?.click()}
-          disabled={isUploading}
-          className="text-sm font-medium text-primary-400 hover:text-primary-300"
-        >
-          Change Avatar
-        </button>
-        <p className="text-xs text-gray-500 mt-1">Max 2MB (JPG, PNG, WebP)</p>
-      </div>
+      {!disabled && (
+        <div className="text-center">
+          <button 
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isUploading}
+            className="text-sm font-medium text-primary-400 hover:text-primary-300"
+          >
+            Change Avatar
+          </button>
+          <p className="text-xs text-gray-500 mt-1">Max 2MB (JPG, PNG, WebP)</p>
+        </div>
+      )}
 
       {error && (
         <p className="text-xs text-red-400">{error}</p>

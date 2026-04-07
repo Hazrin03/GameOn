@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { Friendship, FriendProfile } from '@/types/social'
 
 export async function sendFriendRequest(targetUserId: string) {
   const supabase = createClient()
@@ -38,7 +39,7 @@ export async function sendFriendRequest(targetUserId: string) {
   return { success: true }
 }
 
-export async function acceptFriendRequest(friendshipId: string) {
+export async function acceptFriendRequest(targetUserId: string) {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Unauthorized' }
@@ -47,31 +48,39 @@ export async function acceptFriendRequest(friendshipId: string) {
     .from('friendships')
     .update({ 
       status: 'accepted',
-      action_user_id: user.id
+      action_user_id: user.id,
+      updated_at: new Date().toISOString()
     })
-    .eq('id', friendshipId)
-    // Add extra safety check if needed to ensure user is one of the parties
+    .or(`and(user_id_1.eq.${user.id},user_id_2.eq.${targetUserId}),and(user_id_1.eq.${targetUserId},user_id_2.eq.${user.id})`)
   
   if (error) return { error: error.message }
   revalidatePath('/friends')
+  revalidatePath(`/profile/${targetUserId}`)
   return { success: true }
 }
 
-export async function declineFriendRequest(friendshipId: string) {
+export async function declineFriendRequest(targetUserId: string) {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Unauthorized' }
 
-  // For decline, we delete the row for now to allow re-requesting later
-  // Or we could set status to 'declined' if we want cooldowns
   const { error } = await supabase
     .from('friendships')
     .delete()
-    .eq('id', friendshipId)
+    .or(`and(user_id_1.eq.${user.id},user_id_2.eq.${targetUserId}),and(user_id_1.eq.${targetUserId},user_id_2.eq.${user.id})`)
   
   if (error) return { error: error.message }
   revalidatePath('/friends')
+  revalidatePath(`/profile/${targetUserId}`)
   return { success: true }
+}
+
+export async function cancelFriendRequest(targetUserId: string) {
+  return declineFriendRequest(targetUserId) // Cancellation is effectively the same as declining/deleting the pending row
+}
+
+export async function removeFriend(targetUserId: string) {
+  return declineFriendRequest(targetUserId) // Removing a friend deletes the row
 }
 
 export async function blockUser(targetUserId: string) {
@@ -91,7 +100,11 @@ export async function blockUser(targetUserId: string) {
   if (existing) {
      const { error: err } = await supabase
        .from('friendships')
-       .update({ status: 'blocked', action_user_id: user.id })
+       .update({ 
+         status: 'blocked', 
+         action_user_id: user.id,
+         updated_at: new Date().toISOString()
+       })
        .eq('id', existing.id)
      error = err
   } else {
@@ -108,10 +121,11 @@ export async function blockUser(targetUserId: string) {
 
   if (error) return { error: error.message }
   revalidatePath('/friends')
+  revalidatePath(`/profile/${targetUserId}`)
   return { success: true }
 }
 
-export async function getFriends() {
+export async function getFriends(): Promise<Friendship[]> {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return []
@@ -125,8 +139,8 @@ export async function getFriends() {
       user_id_2,
       status,
       created_at,
-      user1:users!friendships_user_id_1_fkey(id, username, avatar_url, level),
-      user2:users!friendships_user_id_2_fkey(id, username, avatar_url, level)
+      user1:users!friendships_user_id_1_fkey(id, username, avatar_url, level, game_identities(platform, handle)),
+      user2:users!friendships_user_id_2_fkey(id, username, avatar_url, level, game_identities(platform, handle))
     `)
     .eq('status', 'accepted')
     .or(`user_id_1.eq.${user.id},user_id_2.eq.${user.id}`)
@@ -141,14 +155,14 @@ export async function getFriends() {
       id: f.id,
       friend_id: friendProfile.id,
       friend: friendProfile,
-      status: 'accepted',
+      status: 'accepted' as const,
       is_incoming: false, // Doesn't matter for accepted
       created_at: f.created_at
     }
   })
 }
 
-export async function getPendingRequests() {
+export async function getPendingRequests(): Promise<Friendship[]> {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return []
@@ -180,7 +194,7 @@ export async function getPendingRequests() {
       id: f.id,
       friend_id: friendProfile.id,
       friend: friendProfile,
-      status: 'pending',
+      status: 'pending' as const,
       is_incoming: isIncoming,
       created_at: f.created_at
     }
@@ -230,4 +244,38 @@ export async function searchUsers(query: string) {
   }))
 
   return results
+}
+
+export async function getFriendRecommendations(): Promise<FriendProfile[]> {
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return []
+
+  // 1. Get IDs of existing friends/requests to exclude
+  const { data: relations } = await supabase
+    .from('friendships')
+    .select('user_id_1, user_id_2')
+    .or(`user_id_1.eq.${user.id},user_id_2.eq.${user.id}`)
+  
+  const excludedIds = new Set<string>([user.id])
+  relations?.forEach(r => {
+    excludedIds.add(r.user_id_1)
+    excludedIds.add(r.user_id_2)
+  })
+
+  // 2. Fetch random users (limit 20, then shuffle/slice in memory for this MVP)
+  // In a real app, use a proper random query or recommendation engine
+  const { data: candidates } = await supabase
+    .from('users')
+    .select('id, username, avatar_url, level, game_identities(platform, handle)')
+    .limit(50)
+
+  if (!candidates) return []
+
+  const recommendations = candidates
+    .filter((u: any) => !excludedIds.has(u.id))
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 5)
+
+  return recommendations
 }

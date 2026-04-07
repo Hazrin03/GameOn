@@ -11,21 +11,26 @@ const WelcomeMissionModal = dynamic(() =>
   { ssr: false }
 )
 
-export function OnboardingManager({ initialStatus }: { initialStatus: OnboardingStatus }) {
+export function OnboardingManager({ 
+  initialStatus, 
+  isEmailVerified 
+}: { 
+  initialStatus: OnboardingStatus,
+  isEmailVerified: boolean 
+}) {
   // Initialize open state: Open if NOT dismissed AND NOT completed
   const [isOpen, setIsOpen] = useState(!initialStatus.dismissed && !initialStatus.completed)
 
-  // If status updates from server (e.g. revalidate), we might want to reflect that?
-  // But we don't want to force-open if user just closed it locally without dismissing.
-  // For now, simple logic.
+  // Auto-verify email step if confirmed in Auth but not in mission status
+  useEffect(() => {
+    if (isEmailVerified && !initialStatus.steps.verify_email) {
+      updateOnboardingStep('verify_email', true)
+    }
+  }, [isEmailVerified, initialStatus.steps.verify_email])
 
   const handleDismiss = async () => {
     setIsOpen(false)
     await dismissMission()
-  }
-
-  const handleUpdate = async (step: any) => {
-    await updateOnboardingStep(step, true)
   }
 
   return (
@@ -34,10 +39,9 @@ export function OnboardingManager({ initialStatus }: { initialStatus: Onboarding
         status={initialStatus} 
         open={isOpen} 
         onDismiss={handleDismiss}
-        onUpdateStep={handleUpdate}
       />
-      {/* Show widget if it's closed (either dismissed, completed, or manually closed) */}
-      {!isOpen && (
+      {/* Show widget if it's closed AND not completed */}
+      {!isOpen && !initialStatus.completed && (
          <MissionWidget onClick={() => setIsOpen(true)} completed={initialStatus.completed} />
       )}
     </>

@@ -3,15 +3,16 @@
 import { OnboardingStatus } from '@/types/auth'
 import { CheckCircle, Circle, X } from 'lucide-react'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 
 interface WelcomeMissionModalProps {
   status: OnboardingStatus
   onDismiss: () => void
-  onUpdateStep: (step: keyof OnboardingStatus['steps']) => void
   open: boolean
 }
 
-export function WelcomeMissionModal({ status, onDismiss, onUpdateStep, open }: WelcomeMissionModalProps) {
+export function WelcomeMissionModal({ status, onDismiss, open }: WelcomeMissionModalProps) {
+  const router = useRouter()
   if (!open) return null
 
   const steps = [
@@ -57,7 +58,9 @@ export function WelcomeMissionModal({ status, onDismiss, onUpdateStep, open }: W
             return (
               <div 
                 key={step.key}
-                onClick={() => !isCompleted && onUpdateStep(step.key)}
+                onClick={() => {
+                  router.push('/profile')
+                }}
                 className={`flex items-center p-4 rounded-lg border transition-all cursor-pointer
                   ${isCompleted 
                     ? 'bg-primary-900/20 border-primary-500/50' 

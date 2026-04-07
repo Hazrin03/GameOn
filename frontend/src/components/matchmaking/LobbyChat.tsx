@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { sendMessage } from '@/app/(protected)/lobbies/actions';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/Avatar';
+import { Avatar } from '@/components/ui/Avatar';
 import { Send } from 'lucide-react';
 
 interface Message {
@@ -27,10 +27,12 @@ export function LobbyChat({ lobbyId }: { lobbyId: string }) {
   const [newMessage, setNewMessage] = useState('');
   const [currentUser, setCurrentUser] = useState<string | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [mounted, setMounted] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const supabase = React.useMemo(() => createClient(), []);
 
   useEffect(() => {
+    setMounted(true);
     supabase.auth.getUser().then(async ({ data }) => {
         if(data.user) {
             setCurrentUser(data.user.id);
@@ -187,7 +189,7 @@ export function LobbyChat({ lobbyId }: { lobbyId: string }) {
           return (
             <div key={msg.id} className={`flex gap-2 ${isMe ? 'justify-end' : 'justify-start'}`}>
               {!isMe && (
-                 <Avatar size={32} src={msg.user?.avatar_url} />
+                 <Avatar size={32} src={msg.user?.avatar_url ?? null} alt={msg.user?.username || 'User'} />
               )}
               
               <div className={`max-w-[80%] rounded-lg p-3 text-sm ${
@@ -198,7 +200,7 @@ export function LobbyChat({ lobbyId }: { lobbyId: string }) {
                 {!isMe && <p className="text-xs text-gray-400 mb-1">{msg.user?.username}</p>}
                 <p>{msg.content}</p>
                 <p className="text-[10px] opacity-50 text-right mt-1">
-                    {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {mounted ? new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '...'}
                 </p>
               </div>
             </div>

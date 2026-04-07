@@ -23,6 +23,7 @@ export function LobbyControls({ lobbyId, status }: LobbyControlsProps) {
       await updateLobbyStatus(lobbyId, 'in_game')
     } catch (error) {
       console.error("Failed to start game:", error)
+    } finally {
       setIsStarting(false)
     }
   }
